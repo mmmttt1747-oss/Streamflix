@@ -1,0 +1,182 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+
+const categories = [
+  {
+    name: "Trending Now",
+    shows: [
+      {
+        title: "67 Kids Breakthrough",
+        desc: "A group of kids discovers unexpected abilities that change their lives forever.",
+        img: "https://picsum.photos/seed/kids-breakthrough/800/450",
+      },
+      {
+        title: "Forza Horizon 6",
+        desc: "High-speed racing across massive open worlds with rival crews and hidden tracks.",
+        img: "https://picsum.photos/seed/forza-horizon-6/800/450",
+      },
+      {
+        title: "The Painter",
+        desc: "A mysterious artist whose paintings begin to predict real-world events.",
+        img: "https://picsum.photos/seed/the-painter/800/450",
+      },
+      {
+        title: "The Sweed",
+        desc: "A quiet outsider in a Nordic town uncovers secrets buried beneath the snow.",
+        img: "https://picsum.photos/seed/the-sweed/800/450",
+      },
+    ],
+  },
+  {
+    name: "Action & Thriller",
+    shows: [
+      {
+        title: "Neon Heist",
+        desc: "A cyber crew pulls off impossible digital robberies in a neon city.",
+        img: "https://picsum.photos/seed/neon-heist/800/450",
+      },
+      {
+        title: "Shadow Circuit",
+        desc: "Underground racers compete in illegal night circuits.",
+        img: "https://picsum.photos/seed/shadow-circuit/800/450",
+      },
+      {
+        title: "Frostline",
+        desc: "Elite agents survive a frozen war zone with hidden enemies.",
+        img: "https://picsum.photos/seed/frostline/800/450",
+      },
+    ],
+  },
+  {
+    name: "Drama",
+    shows: [
+      {
+        title: "The Painter",
+        desc: "Revisited story of an artist predicting fate through art.",
+        img: "https://picsum.photos/seed/painter-drama/800/450",
+      },
+      {
+        title: "Broken Canvas",
+        desc: "A struggling painter rebuilds life after losing everything.",
+        img: "https://picsum.photos/seed/broken-canvas/800/450",
+      },
+      {
+        title: "Midnight Colony",
+        desc: "A hidden society survives beneath a collapsing world.",
+        img: "https://picsum.photos/seed/midnight-colony/800/450",
+      },
+    ],
+  },
+  {
+    name: "Sci-Fi",
+    shows: [
+      {
+        title: "Silicon Drift",
+        desc: "AI systems begin rewriting human civilization.",
+        img: "https://picsum.photos/seed/silicon-drift/800/450",
+      },
+      {
+        title: "Arctic Protocol",
+        desc: "A frozen research base hides a planetary secret.",
+        img: "https://picsum.photos/seed/arctic-protocol/800/450",
+      },
+      {
+        title: "Velocity Angels",
+        desc: "Pilots race through orbital tracks in zero gravity.",
+        img: "https://picsum.photos/seed/velocity-angels/800/450",
+      },
+    ],
+  },
+];
+
+export default function App() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <div className="min-h-screen bg-black text-white flex">
+      {/* Sidebar Ad */}
+      <div className="hidden lg:block w-48 p-4 border-r border-zinc-800">
+        <div className="bg-zinc-900 h-full rounded-xl flex items-center justify-center text-zinc-500 text-sm">
+          Google Ad Space
+        </div>
+      </div>
+
+      {/* Main */}
+      <div className="flex-1">
+        {/* Top Bar */}
+        <header className="flex items-center justify-between px-8 py-6 border-b border-zinc-800">
+          <h1 className="text-red-600 text-2xl font-bold tracking-widest">
+            STREAMFLIX
+          </h1>
+          <nav className="text-sm text-zinc-400">
+            Browse • My List • Profile
+          </nav>
+        </header>
+
+        {/* Top Ad Banner */}
+        <div className="px-8 py-3">
+          <div className="bg-zinc-900 border border-zinc-800 rounded-lg h-16 flex items-center justify-center text-zinc-500">
+            Google Ad Banner Space
+          </div>
+        </div>
+
+        {/* Categories */}
+        <div className="px-8 pb-10 space-y-10">
+          {categories.map((cat) => (
+            <div key={cat.name}>
+              <h2 className="text-xl font-semibold mb-4 text-zinc-300">
+                {cat.name}
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {cat.shows.map((item) => (
+                  <Card
+                    key={item.title}
+                    onClick={() => setSelected(item)}
+                    className="cursor-pointer bg-zinc-900 border-zinc-800 hover:scale-105 transition transform"
+                  >
+                    <CardContent className="p-4">
+                      <img
+                        src={item.img}
+                        alt={item.title}
+                        className="h-40 w-full object-cover rounded-md mb-4"
+                      />
+                      <h3 className="font-semibold">{item.title}</h3>
+                      <p className="text-sm text-zinc-400">
+                        Click for details
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Modal */}
+        {selected && (
+          <div
+            className="fixed inset-0 bg-black/80 flex items-center justify-center p-6"
+            onClick={() => setSelected(null)}
+          >
+            <div
+              className="bg-zinc-900 max-w-md w-full p-6 rounded-xl border border-zinc-700"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 className="text-xl font-bold mb-2">
+                {selected.title}
+              </h2>
+              <p className="text-zinc-400 mb-4">{selected.desc}</p>
+              <button
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-md"
+                onClick={() => setSelected(null)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
